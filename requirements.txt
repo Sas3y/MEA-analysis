@@ -1,0 +1,11 @@
+numba>=0.60.0
+numpy>=2.1.0
+pandas>=2.2.0
+PyWavelets>=1.7.0
+pyarrow>=18.0.0
+networkx>=3.4.0
+matplotlib>=3.10.0
+seaborn>=0.13.0
+joblib>=1.4.0
+scipy>=1.14.0
+ipykernel

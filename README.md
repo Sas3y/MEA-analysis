@@ -4,20 +4,34 @@ Study of the influence of neuronal sialylation on network activity using human b
 
 ---
 
-`fileprocmax2.py` prepares data into more manageable formats.
+### **Workflow**
 
-**Workflow:**
-`.mcd` --(MC_DataTool)--> `(ASCII) .txt` --(`fileprocmax2.py`)--> `.tsv` (This output then goes to `k45.ipynb` or `g20.py`)
+1.  **Data Conversion:**
+    `.mcd` files (from MCS) are converted to `(ASCII) .txt` using `MC_DataTool`.
+    
+2.  **Preprocessing:**
+    `file_converter.py` processes the large text files into optimized, compressed **Parquet** files (`.parquet`). This significantly reduces file size and loading times by using integer-based indexing and voltage scaling.
+
+3.  **Analysis:**
+    `MEA_Analysis.ipynb` is the main analysis notebook. It loads the Parquet files to perform:
+    *   Spike Detection (CWT & MAD)
+    *   Burst Analysis (Micro & Macro)
+    *   Functional Connectivity (STTC & Probabilistic Thresholding)
+    *   Network Topology Metrics (Small-Worldness, Modularity, Hub Classification)
+
+    *Note: Configuration variables are now embedded directly in the notebook.*
 
 ---
 
-`k45.ipynb` is the main code that performs most of the analysis.
-* Modify `config.json` to change main variables. (It will create one if you're missing it.)
+### **Environment**
+
+This project requires **Python 3.13.7**.
+Install the necessary scientific dependencies using:
+
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
-`g20.py` creates network activity comparison graphs for many channels.
-
----
-
-**Note:** Supplied data has only 3500ms because it is very dense (@20kHz).
+**Note:** Supplied sample data is truncated because the raw recordings are extremely dense (20kHz sampling rate).
